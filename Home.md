@@ -1,11 +1,11 @@
-## Welcome to the MineButt wiki! 
-Here, we will go over the basics such as installation of MineButt, to more advanced usages such as creating your own Minestack Server Implementations. Before continuing on exploring the wiki, please refer to the [README](https://github.com/MazenMC/MineButt/blob/master/README.md) to understand what is _MineButt_ and if it fits your needs.
+## Welcome to the MineCloud wiki! 
+Here, we will go over the basics such as installation of MineCloud, to more advanced usages such as creating your own MineCloud Server Implementations. Before continuing on exploring the wiki, please refer to the [README](https://github.com/MazenMC/MineCloud/blob/master/README.md) to understand what is _MineCloud_ and if it fits your needs.
 
 ### Different Modules and their Functionalities
 
 * Core
 
-  The Core is what it sounds like, this is the base of all MineButt modules and provides MongoDB Model implementations, allowing ease of access to objects in the database. The Core also includes a small Redis wrapper to provide easy reading and writing of messages across the network.
+  The Core is what it sounds like, this is the base of all MineCloud modules and provides MongoDB Model implementations, allowing ease of access to objects in the database. The Core also includes a small Redis wrapper to provide easy reading and writing of messages across the network.
 
 * Controller
 
