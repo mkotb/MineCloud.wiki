@@ -9,7 +9,7 @@ Here, we will go over the basics such as installation of MineCloud, to more adva
 
 * Controller
 
-  The Controller is the whole brains of the system, the controller sends requests to create servers/bungees on daemons for nodes assigned to the network. The Controller additionally makes the decisions of "what to do" during crashes or casual shut downs; by default, this is to create a new server/bungee accordingly to the assigned scale. The Controller also provides a method for plugins to interfere with these processes and take their own actions for customization.  
+  The Controller is the whole brains of the system, the controller sends requests to create servers/bungees on daemons for nodes assigned to the network. The Controller additionally makes the decisions of "what to do" during crashes or casual shut downs; by default, this is to create a new server/bungee accordingly to the assigned scale. The Controller also provides a method for plugins to interfere with these processes and take their own actions for customization (to be implemented).  
 
 * Daemon
 
@@ -22,3 +22,7 @@ Here, we will go over the basics such as installation of MineCloud, to more adva
 * Bukkit
 
   The Bukkit module is a server-side Bukkit plugin used to report data about the server, as well as track basic player data for remote access.
+
+* CLI
+
+  CLI stands for "command line interface", this module provides an interface for setting up and managing the configurations on MineCloud.
