@@ -5,6 +5,7 @@ For the installation of MineCloud, there are 2 types of software dependencies: O
 ## Dependencies
 
 * Java 8
+* Maven 3 (only for compiling)
 * Docker (> 1.15, 1.18 recommended)
 * MongoDB
 * Redis
@@ -95,3 +96,51 @@ Install the `openjdk-8-jdk` package, you can find the details [here](https://pac
 **Arch Linux**:
 
 Install the `jdk8-openjdk` package, you can find the package details [here](https://www.archlinux.org/packages/extra/x86_64/jdk8-openjdk/).
+
+### NFS Server
+
+If you plan on installing MineCloud on multiple nodes, I would recommend installing an NFS server; it's extremely simple. Otherwise, I would recommend creating the directory `/mnt/minestack` and calling it a day. Before doing any of the steps below, create the directory `/mnt/minestack`. For all export configurations, use the following template:
+
+    /mnt/minecloud     IP_ADDRESS(ro,sync,no_root_squash,no_all_squash)
+
+Replace `IP_ADDRESS` with the address you want the server to listen on (use 0.0.0.0 for all interfaces, other systems must be able to access it).
+
+**CentOS 7**:
+
+    # yum install nfs-utils
+    # vi /etc/exports
+    # service nfs-server start
+
+This will install the NFS server, open up an editor where you can put in your directories, and start the NFS server.
+
+**Debian/Ubuntu**:
+
+    # apt-get install nfs-kernel-server
+    # vi /etc/exports
+    # /etc/init.d/nfs-kernel-server reload
+
+**ArchLinux**:
+
+    # pacman -S nfs-utils
+    # vi /etc/exports
+    # exportfs -rav
+
+## Installing the Controller
+
+Installing the controller is unbelievably simple; you will first need clone the MineCloud repository:
+
+    git clone https://github.com/mkotb/MineCloud/
+
+Enter into the MineCloud repository, and compile the project. You can compile it using this command:
+
+    mvn clean package
+
+The executable will now be located in `controller/target/controller-1.0-SNAPSHOT.jar`, you will first need to execute it for initial setup:
+
+    java -jar controller/target/controller-1.0-SNAPSHOT.jar
+
+Once finished entering in database details, exit the application by pressing CTRL + C. Now, the compiled executable must be placed into `/opt/minecloud/controller/bin/` and be named `controller.jar` for the init.d script to work out of the box. Create those directories and move it accordingly. From there, you can move the init.d script located in `controller/tools/init.d/minecloud-controller` to `/etc/init.d/minecloud-controller`. Once you've done that, you can use the controller as a service.
+
+## Installing the Daemon
+
+Installing the daemon is the same process as the controller except replace "controller" with "daemon"
