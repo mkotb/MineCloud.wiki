@@ -99,7 +99,7 @@ Install the `jdk8-openjdk` package, you can find the package details [here](http
 
 ### NFS Server
 
-If you plan on installing MineCloud on multiple nodes, I would recommend installing an NFS server; it's extremely simple. Otherwise, I would recommend creating the directory `/mnt/minestack` and calling it a day. Before doing any of the steps below, create the directory `/mnt/minestack`. For all export configurations, use the following template:
+If you plan on installing MineCloud on multiple nodes, I would recommend installing an NFS server; it's extremely simple. Otherwise, I would recommend creating the directory `/mnt/minecloud` and calling it a day. Before doing any of the steps below, create the directory `/mnt/minecloud`. For all export configurations, use the following template:
 
     /mnt/minecloud     IP_ADDRESS(ro,sync,no_root_squash,no_all_squash)
 
