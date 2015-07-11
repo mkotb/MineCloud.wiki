@@ -152,3 +152,12 @@ First clone the repository and compile it as mentioned in "Installing the Contro
 ## Installing the CLI
 
 Installing the command line interface is easy; clone the repository and compile it as mentioned in "Installing the Controller". If you've compiled it before just go into that directory and that will work. From there, move `cli/target/cli-1.0-SNAPSHOT.jar` to `/opt/minecloud/cli/bin/cli.jar`; create the missing directories accordingly. You then want to create a new file called `/usr/bin/minecloud-cli` and put `java -jar /opt/minecloud/cli/bin/cli.jar` in it. Lastly, make `/usr/bin/minecloud-cli` executable. You can then access the CLI through running `minecloud-cli`.
+
+## Installing the docker images
+
+The docker images is the specifications for docker, to install them it's fairly simple. Clone the repository as mentioned above, and go into the docker folder. From there, run these 2 commands:
+
+    # docker build -t minecloud/bungee bungee/
+    # docker build -t minecloud/server server/
+
+These builds and installs the images. Don't worry, it may take a while depending on your internet speed.
