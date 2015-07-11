@@ -144,3 +144,11 @@ Once finished entering in database details, exit the application by pressing CTR
 ## Installing the Daemon
 
 Installing the daemon is the same process as the controller except replace "controller" with "daemon"
+
+## Installing MineCloud Plugins
+
+First clone the repository and compile it as mentioned in "Installing the Controller". If you've compiled it before just go into that directory and that will work. Move `bungee/target/bungee-1.0-SNAPSHOT.jar` to `/mnt/minecloud/plugins/minecloud-bungee/latest/minecloud-bungee.jar`, create the missing directories accordingly. Now do that same step however replace "bungee" with "bukkit".
+
+## Installing the CLI
+
+Installing the command line interface is easy; clone the repository and compile it as mentioned in "Installing the Controller". If you've compiled it before just go into that directory and that will work. From there, move `cli/target/cli-1.0-SNAPSHOT.jar` to `/opt/minecloud/cli/bin/cli.jar`; create the missing directories accordingly. You then want to create a new file called `/usr/bin/minecloud-cli` and put `java -jar /opt/minecloud/cli/bin/cli.jar` in it. Lastly, make `/usr/bin/minecloud-cli` executable. You can then access the CLI through running `minecloud-cli`.
