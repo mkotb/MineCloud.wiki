@@ -103,7 +103,7 @@ If you plan on installing MineCloud on multiple nodes, I would recommend install
 
     /mnt/minecloud     IP_ADDRESS(ro,sync,no_root_squash,no_all_squash)
 
-Replace `IP_ADDRESS` with the address you want the server to listen on (use 0.0.0.0 for all interfaces, other systems must be able to access it).
+Replace `IP_ADDRESS` with the address(s) that you want to be able to access the server, you can use '*'.
 
 **CentOS 7**:
 
