@@ -160,4 +160,4 @@ The docker images is the specifications for docker, to install them it's fairly 
     # docker build -t minecloud/bungee bungee/
     # docker build -t minecloud/server server/
 
-These builds and installs the images. Don't worry, it may take a while depending on your internet speed.
+This builds and installs the images. Don't worry, it may take a while depending on your internet speed.
