@@ -14,9 +14,13 @@ This directory just holds 2 sub-directories, "bukkit" and "bungee". In later dev
 
 #### bukkit
 
-This directory is the sub-directory of `server`, and is used for the files for the Bukkit server. All files in this directory are copied into the server-root of the server in the container. The container will call a shell script named `start.sh` in this folder, it must exist for the containers to function correctly. Additionally, a server.properties must exist specifying the server is in offline mode. In more recent Minecraft builds, it requires an eula.txt file to exist and with all but "eula=true" in it to start up.
+This directory is the sub-directory of `server`, and lists the folders for the mods.
 
-`/mnt/minecloud/server/bukkit`
+#### $mod
+
+All files in this directory are copied into the server-root of the server in the container. The container will call a shell script named `start.sh` in this folder (refer to the one provided in the `tools` folder), it must exist for the containers to function correctly. Additionally, a server.properties must exist specifying the server is in offline mode. In more recent Minecraft builds, it requires an eula.txt file to exist and with all but "eula=true" in it to start up.
+
+`/mnt/minecloud/server/bukkit/$mod`
 
 #### bungee
 
@@ -77,5 +81,4 @@ This directory contains all the world versions.
 In this directory, all the world files are here. All files and directories are copied into the worlds folder under the server root (`/minecloud/$world-name`).
 
 `/mnt/minecloud/worlds/$world-name/$version`
-
 
